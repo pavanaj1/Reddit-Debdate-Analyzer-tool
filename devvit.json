@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "reddit-debate-analyzer",
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "entry": "src/devvit/server.mjs"
+  },
+  "permissions": {
+    "reddit": true,
+    "http": {
+      "enable": false
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Analyze debate health",
+        "description": "Open a moderator-only debate quality report for this post.",
+        "endpoint": "/internal/menu/analyze-thread",
+        "forUserType": "moderator",
+        "location": "post"
+      },
+      {
+        "label": "Review argument risk",
+        "description": "Review one comment for fallacy, toxicity, and evidence signals.",
+        "endpoint": "/internal/menu/review-comment",
+        "forUserType": "moderator",
+        "location": "comment"
+      }
+    ]
+  },
+  "triggers": {
+    "onCommentReport": "/internal/triggers/comment-report",
+    "onAutomoderatorFilterComment": "/internal/triggers/automod-filter-comment",
+    "onModAction": "/internal/triggers/mod-action"
+  }
+}
